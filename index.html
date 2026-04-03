@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Surya Infotech — Turning Ideas into Reality</title>
+ <meta name="description" content="Premium quality websites at student-friendly prices. Academic projects, birthday wishes, love proposals, portfolios, café menus & more. Delivered in 24 hours with unlimited revisions.">
+ <meta name="keywords" content="academic project website, birthday wishes website, love proposal website, portfolio website, restaurant menu website, affordable web development India, student project website">
+ <meta name="author" content="Surya Infotech">
+ <meta name="theme-color" content="#00f2fe">
+ <meta property="og:title" content="Surya Infotech — Turning Ideas into Reality">
+ <meta property="og:description" content="Premium quality websites at student-friendly prices. Academic projects, birthday wishes, love proposals, portfolios & more.">
+ <meta property="og:type" content="website">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="Surya Infotech — Turning Ideas into Reality">
+ <meta name="twitter:description" content="Premium quality websites at student-friendly prices.">
+ <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ <style>
+ :root {
+  --bg: #030303;
+  --surface: rgba(20, 20, 20, 0.6);
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-hover: rgba(0, 242, 254, 0.3);
+  --text: #f0f0f0;
+  --text-muted: #8892b0;
+  --accent: #00f2fe;
+  --accent-2: #4facfe;
+  --accent-purple: #7b2cbf;
+  --gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  --font: 'Outfit', sans-serif;
+  --mono: 'Fira Code', monospace;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+ }
+ *, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+ }
+ html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+ }
+ body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+ }
+ a { text-decoration: none; color: inherit; }
+ ul { list-style: none; }
+ ::-webkit-scrollbar { width: 6px; }
+ ::-webkit-scrollbar-track { background: var(--bg); }
+ ::-webkit-scrollbar-thumb { background: rgba(0,242,254,0.3); border-radius: 10px; }
+ ::-webkit-scrollbar-thumb:hover { background: rgba(0,242,254,0.5); }
+ ::selection { background: rgba(0,242,254,0.2); color: var(--accent); }
+
+ /* LOADING SCREEN */
+ .loader {
+  position: fixed; inset: 0; z-index: 99999; background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+ }
+ .loader.hidden { opacity: 0; visibility: hidden; }
+ .loader__logo { font-size: 3rem; font-weight: 900; letter-spacing: 2px; }
+ .loader__logo span { color: var(--accent); }
+ .loader__sub { font-family: var(--mono); font-size: 0.9rem; letter-spacing: 6px; color: var(--text-muted); margin-top: 8px; }
+ .loader__bar { width: 200px; height: 3px; background: rgba(255,255,255,0.08); border-radius: 10px; margin-top: 30px; overflow: hidden; }
+ .loader__fill { height: 100%; width: 0%; background: var(--gradient); border-radius: 10px; box-shadow: 0 0 15px var(--accent); animation: loaderFill 1.8s ease-in-out forwards; }
+ @keyframes loaderFill { 0% { width: 0%; } 100% { width: 100%; } }
+
+ /* CUSTOM CURSOR */
+ .cursor-dot {
+  position: fixed; top: 0; left: 0; width: 8px; height: 8px;
+  background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 15px var(--accent), 0 0 40px rgba(0,242,254,0.3);
+  transition: width 0.3s var(--ease), height 0.3s var(--ease), background 0.3s var(--ease), opacity 0.3s ease;
+  will-change: left, top;
+ }
+ .cursor-dot.hover {
+  width: 40px; height: 40px; background: rgba(0,242,254,0.1); border: 1px solid var(--accent);
+ }
+ @media (hover: none) and (pointer: coarse) { .cursor-dot { display: none; } }
+ @media (hover: hover) and (pointer: fine) { * { cursor: none !important; } }
+
+ /* SCROLL PROGRESS */
+ .scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; background: var(--gradient);
+  z-index: 10001; width: 0%; box-shadow: 0 0 10px var(--accent);
+ }
+
+ /* THREE.JS CANVAS */
+ #canvas-container { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+ /* NAVBAR */
+ .navbar {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  padding: 18px 40px; display: flex; justify-content: space-between; align-items: center;
+  transition: background 0.4s var(--ease), padding 0.4s var(--ease), border 0.4s var(--ease);
+ }
+ .navbar.scrolled {
+  background: rgba(3,3,3,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border); padding: 14px 40px;
+ }
+ .nav-logo {
+  display: flex; align-items: baseline; gap: 4px; flex-shrink: 0;
+ }
+ .nav-logo__main {
+  font-size: 1.8rem; font-weight: 900; letter-spacing: 2px; white-space: nowrap;
+ }
+ .nav-logo__main span { color: var(--accent); }
+ .nav-logo__sub {
+  color: var(--text-muted); font-size: 1rem; font-weight: 500; letter-spacing: 3px;
+  align-self: flex-end; margin-bottom: 2px; white-space: nowrap;
+ }
+ .nav-links { display: flex; gap: 35px; }
+ .nav-links a {
+  font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 500;
+  color: var(--text-muted); position: relative; transition: color 0.3s ease;
+ }
+ .nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--gradient); box-shadow: 0 0 10px var(--accent); transition: width 0.3s var(--ease);
+ }
+ .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+ .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+ .nav-cta {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px;
+  border-radius: 40px; border: 1px solid rgba(0,242,254,0.3); background: rgba(0,242,254,0.05);
+  color: var(--accent); font-size: 0.9rem; font-weight: 600; transition: var(--transition);
+  font-family: var(--font); white-space: nowrap;
+ }
+ .nav-cta:hover {
+  background: var(--gradient); color: #000; border-color: transparent;
+  box-shadow: 0 0 25px rgba(0,242,254,0.4); transform: translateY(-2px);
+ }
+ .hamburger {
+  display: none; flex-direction: column; gap: 6px; background: none; border: none; padding: 5px; z-index: 1001;
+ }
+ .hamburger span { display: block; width: 28px; height: 2px; background: var(--text); transition: var(--transition); }
+ .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+ .hamburger.active span:nth-child(2) { opacity: 0; }
+ .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+
+ /* Mobile Menu */
+ .mobile-menu {
+  position: fixed; inset: 0; background: rgba(3,3,3,0.97); backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px); z-index: 999; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 30px; opacity: 0; visibility: hidden;
+  transition: var(--transition);
+ }
+ .mobile-menu.open { opacity: 1; visibility: visible; }
+ .mobile-menu a {
+  font-size: 1.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 4px;
+  color: var(--text-muted); transition: var(--transition); transform: translateY(20px); opacity: 0;
+ }
+ .mobile-menu.open a { transform: translateY(0); opacity: 1; }
+ .mobile-menu.open a:nth-child(1) { transition-delay: 0.1s; }
+ .mobile-menu.open a:nth-child(2) { transition-delay: 0.15s; }
+ .mobile-menu.open a:nth-child(3) { transition-delay: 0.2s; }
+ .mobile-menu.open a:nth-child(4) { transition-delay: 0.25s; }
+ .mobile-menu.open a:nth-child(5) { transition-delay: 0.3s; }
+ .mobile-menu.open a:nth-child(6) { transition-delay: 0.35s; }
+ .mobile-menu a:hover { color: var(--accent); }
+
+ /* SECTION COMMON */
+ .section-header { text-align: center; margin-bottom: 60px; }
+ .section-label {
+  font-family: var(--mono); color: var(--accent); font-size: 0.9rem;
+  text-transform: uppercase; letter-spacing: 3px; margin-bottom: 12px;
+ }
+ .section-title {
+  font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; text-transform: uppercase;
+  letter-spacing: 2px; position: relative; display: inline-block;
+ }
+ .section-title::after {
+  content: ''; display: block; width: 50px; height: 3px; background: var(--gradient);
+  margin: 16px auto 0; border-radius: 10px;
+ }
+ .section-subtitle {
+  color: var(--text-muted); margin-top: 25px; max-width: 550px; margin-left: auto;
+  margin-right: auto; font-size: 1rem; line-height: 1.7;
+ }
+ .reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+ }
+ .reveal.active { opacity: 1; transform: translateY(0); }
+
+ /* HERO */
+ .hero {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 140px 8% 80px; text-align: center; position: relative; z-index: 10;
+ }
+ .hero-badge {
+  display: inline-flex; align-items: center; gap: 10px; background: rgba(0,242,254,0.06);
+  border: 1px solid rgba(0,242,254,0.2); padding: 8px 20px; border-radius: 30px;
+  margin-bottom: 20px; font-family: var(--mono); font-size: 0.8rem; color: var(--accent);
+ }
+ .hero-badge__dot {
+  width: 8px; height: 8px; background: #00ff88; border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,255,136,0.5); animation: pulseDot 2s ease-in-out infinite;
+ }
+ @keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+ }
+ .hero-heading {
+  font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 900; line-height: 1.1;
+  letter-spacing: -1px; margin-bottom: 12px;
+ }
+ .hero-heading .gradient-text {
+  background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+ }
+ .hero-typing {
+  font-size: clamp(1rem, 2.5vw, 1.4rem); color: var(--text-muted); font-weight: 500;
+  margin-bottom: 30px; min-height: 2em;
+ }
+ .hero-typing .typed-text { color: var(--accent); }
+ .hero-typing .cursor-blink {
+  border-right: 2px solid var(--accent); padding-right: 2px; animation: blink 0.7s infinite;
+ }
+ @keyframes blink {
+  0%, 100% { border-color: var(--accent); }
+  50% { border-color: transparent; }
+ }
+ .hero-desc { font-size: 1rem; color: var(--text-muted); max-width: 560px; line-height: 1.8; margin: 0 auto 35px; }
+ .hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+
+ .btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 14px 30px; border-radius: 40px;
+  font-weight: 600; font-size: 0.9rem; font-family: var(--font); border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.03); color: var(--text); position: relative; overflow: hidden;
+  transition: var(--transition); z-index: 1;
+ }
+ .btn::before {
+  content: ''; position: absolute; inset: 0; background: var(--gradient); z-index: -1;
+  transform: scaleX(0); transform-origin: right; transition: transform 0.5s var(--ease);
+ }
+ .btn:hover::before { transform: scaleX(1); transform-origin: left; }
+ .btn:hover {
+  color: #000; border-color: transparent; box-shadow: 0 0 25px rgba(0,242,254,0.4); transform: translateY(-2px);
+ }
+ .btn--accent { border: 1px solid rgba(0,242,254,0.3); color: var(--accent); }
+ .btn--whatsapp { border: 1px solid rgba(37,211,102,0.3); color: #25D366; }
+ .btn--whatsapp::before { background: linear-gradient(135deg, #25D366, #1ea952); }
+ .btn--whatsapp:hover { color: #fff; }
+ .hero-socials { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+ .hero-socials a {
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--glass-border);
+  color: var(--text-muted); display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; transition: var(--transition);
+ }
+ .hero-socials a:hover {
+  color: var(--accent); border-color: var(--accent); box-shadow: 0 0 20px rgba(0,242,254,0.3);
+  transform: translateY(-4px);
+ }
+ .scroll-indicator {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+ }
+ .scroll-indicator__mouse {
+  width: 20px; height: 32px; border: 2px solid rgba(255,255,255,0.3); border-radius: 10px; position: relative;
+ }
+ .scroll-indicator__dot {
+  width: 3px; height: 8px; background: rgba(255,255,255,0.5); border-radius: 3px;
+  position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+  animation: scrollDot 2s ease-in-out infinite;
+ }
+ @keyframes scrollDot {
+  0%, 100% { opacity: 1; top: 6px; }
+  50% { opacity: 0.3; top: 16px; }
+ }
+ .scroll-indicator__text { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.3; }
+
+ /* SERVICES */
+ .services { position: relative; z-index: 10; padding: 100px 8%; }
+ .services-container { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+ .service-category-card {
+  background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius);
+  overflow: hidden; transition: var(--transition); position: relative;
+ }
+ .service-category-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(0,242,254,0.04), transparent 70%);
+  opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
+ }
+ .service-category-card.open::before { opacity: 1; }
+ .service-category-card.open { border-color: rgba(0,242,254,0.25); }
+ .service-category-header {
+  display: flex; align-items: center; justify-content: space-between; padding: 28px 30px;
+  cursor: pointer; transition: var(--transition); background: none; border: none; width: 100%;
+  color: inherit; font-family: inherit; text-align: left;
+ }
+ .service-category-header:hover { background: rgba(255,255,255,0.02); }
+ .service-header-left { display: flex; align-items: center; gap: 16px; }
+ .service-icon {
+  width: 48px; height: 48px; border-radius: 12px; background: rgba(0,242,254,0.08);
+  border: 1px solid rgba(0,242,254,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+ }
+ .service-icon i { font-size: 20px; color: var(--accent); }
+ .service-text h3 { font-size: 1.2rem; font-weight: 700; color: var(--text); }
+ .service-text p { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+ .service-chevron { color: var(--accent); font-size: 1rem; transition: transform 0.4s var(--ease); flex-shrink: 0; }
+ .service-category-card.open .service-chevron { transform: rotate(180deg); }
+ .service-category-body {
+  max-height: 0; overflow: hidden; transition: max-height 0.6s var(--ease), padding 0.4s ease; padding: 0 30px;
+ }
+ /* ISSUE 4 FIX: max-height increased from 4000px to 6000px */
+ .service-category-body.open { max-height: 6000px; padding: 0 30px 30px; }
+ .service-body-divider { border: none; height: 1px; background: var(--glass-border); margin-bottom: 24px; }
+ .sub-items-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+ .sub-item {
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 10px;
+  font-size: 0.95rem; color: var(--text-muted); transition: var(--transition);
+ }
+ .sub-item:hover { background: rgba(0,242,254,0.05); color: var(--text); transform: translateX(4px); }
+ .sub-item i { color: var(--accent); font-size: 0.8rem; flex-shrink: 0; }
+ .sub-item--connect { font-style: italic; color: rgba(0,242,254,0.7); cursor: pointer; }
+ .sub-item--connect:hover { color: var(--accent); opacity: 1; }
+ .past-works-btn {
+  display: inline-flex; align-items: center; gap: 8px; background: none;
+  border: 1px solid rgba(0,242,254,0.25); color: var(--accent); padding: 9px 20px;
+  border-radius: 20px; font-family: var(--mono); font-size: 0.85rem; cursor: pointer; transition: var(--transition);
+ }
+ .past-works-btn:hover { background: rgba(0,242,254,0.08); border-color: rgba(0,242,254,0.4); }
+ .past-works-btn .pw-chevron { transition: transform 0.4s var(--ease); font-size: 0.7rem; }
+ .past-works-btn.open .pw-chevron { transform: rotate(180deg); }
+ .past-works-panel { max-height: 0; overflow: hidden; transition: max-height 0.6s var(--ease), margin-top 0.4s ease; margin-top: 0; }
+ .past-works-panel.open { max-height: 5000px; margin-top: 20px; }
+ .past-works-grid { display: flex; flex-direction: column; gap: 16px; }
+ .past-work-card {
+  background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); border-radius: var(--radius-sm);
+  padding: 24px; transition: var(--transition); position: relative; overflow: hidden;
+ }
+ .past-work-card::before {
+  content: ''; position: absolute; left: 0; top: 0; width: 3px; height: 100%;
+  background: var(--gradient); transform: scaleY(0); transition: transform 0.3s var(--ease); transform-origin: bottom;
+ }
+ .past-work-card:hover::before { transform: scaleY(1); }
+ .past-work-card:hover { border-color: rgba(0,242,254,0.2); transform: translateX(4px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+ .pw-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+ .pw-card-top h4 { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+ .pw-card-link {
+  font-family: var(--mono); font-size: 0.82rem; color: var(--accent);
+  border: 1px solid rgba(0,242,254,0.25); padding: 5px 14px; border-radius: 20px;
+  transition: var(--transition); white-space: nowrap; flex-shrink: 0;
+ }
+ .pw-card-link:hover { background: rgba(0,242,254,0.1); }
+ .pw-card-desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 12px; }
+ .pw-card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+ .pw-card-tags span {
+  font-family: var(--mono); font-size: 0.78rem; background: rgba(0,242,254,0.06);
+  color: var(--accent); padding: 3px 12px; border-radius: 15px; border: 1px solid rgba(0,242,254,0.15);
+ }
+ .past-works-empty {
+  padding: 30px; text-align: center; border: 1px dashed rgba(0,242,254,0.2);
+  border-radius: var(--radius-sm); background: rgba(0,242,254,0.02);
+ }
+ .past-works-empty i { font-size: 2rem; color: rgba(0,242,254,0.3); margin-bottom: 12px; }
+ .past-works-empty h5 { font-size: 1rem; font-weight: 600; color: var(--text); }
+ .past-works-empty p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-top: 8px; }
+ .past-works-empty .btn-first-client {
+  display: inline-block; background: var(--gradient); color: #000; padding: 8px 20px;
+  border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-top: 16px; transition: var(--transition);
+ }
+ .past-works-empty .btn-first-client:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(0,242,254,0.4); }
+
+ /* STATS */
+ .stats { position: relative; z-index: 10; padding: 80px 8%; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+ .stats-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+ .stat {
+  text-align: center; padding: 20px 15px; background: var(--glass-bg);
+  border: 1px solid var(--glass-border); border-radius: 15px; transition: var(--transition);
+ }
+ .stat:hover { border-color: rgba(0,242,254,0.3); transform: translateY(-3px); }
+ .stat-number {
+  font-size: 2.5rem; font-weight: 900; background: var(--gradient);
+  -webkit-background-clip: text; background-clip: text; color: transparent; display: block;
+ }
+ .stat-label { color: var(--text-muted); font-size: 0.85rem; margin-top: 5px; }
+
+ /* HOW IT WORKS */
+ .how-it-works { position: relative; z-index: 10; padding: 100px 8%; }
+ .steps-container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; position: relative; }
+ .steps-container::before {
+  content: ''; position: absolute; top: 35px; left: 12.5%; right: 12.5%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent); opacity: 0.3;
+ }
+ .step { text-align: center; position: relative; }
+ .step-circle {
+  width: 70px; height: 70px; margin: 0 auto 20px; border-radius: 50%;
+  border: 2px solid var(--accent); background: var(--bg); display: flex; align-items: center;
+  justify-content: center; font-size: 1.5rem; font-weight: 900; font-family: var(--mono);
+  color: var(--accent); box-shadow: 0 0 20px rgba(0,242,254,0.2); transition: var(--transition);
+  position: relative; z-index: 2;
+ }
+ .step-circle.active, .step-circle:hover {
+  background: var(--gradient); color: #000; border-color: transparent; box-shadow: 0 0 30px rgba(0,242,254,0.4);
+ }
+ .step-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+ .step-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+ /* PRICING */
+ .pricing { position: relative; z-index: 10; padding: 100px 8%; background: rgba(255,255,255,0.01); }
+ .pricing-subtitle-extra { font-size: 0.9rem; color: var(--accent); font-family: var(--mono); font-style: italic; margin-top: 12px; }
+ .pricing-grid { max-width: 1000px; margin: 60px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+ .pricing-card {
+  background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius);
+  padding: 40px 32px; position: relative; transition: var(--transition);
+ }
+ .pricing-card:hover { border-color: rgba(0,242,254,0.25); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+ .pricing-card--featured { border-color: rgba(0,242,254,0.3); box-shadow: 0 0 40px rgba(0,242,254,0.08); }
+ .pricing-badge {
+  position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
+  background: var(--gradient); color: #000; font-size: 0.78rem; font-weight: 700;
+  padding: 4px 18px; border-radius: 20px; white-space: nowrap;
+ }
+ .pricing-card__icon { color: var(--accent); font-size: 2rem; margin-bottom: 16px; }
+ .pricing-card__name { font-size: 1.3rem; font-weight: 700; }
+ .pricing-card__price-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 16px; }
+ .pricing-card__price {
+  font-size: 3rem; font-weight: 900; background: var(--gradient);
+  -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.2;
+ }
+ .pricing-card__subtitle { font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; }
+ .pricing-divider { border: none; height: 1px; background: var(--glass-border); margin: 24px 0; }
+ .pricing-features { list-style: none; }
+ .pricing-features li { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.95rem; color: var(--text-muted); }
+ .pricing-features li i { color: var(--accent); font-size: 0.8rem; flex-shrink: 0; }
+ .pricing-note {
+  margin-top: 16px; padding: 12px; background: rgba(0,242,254,0.04);
+  border: 1px dashed rgba(0,242,254,0.2); border-radius: 10px; font-size: 0.82rem;
+  color: var(--text-muted); line-height: 1.6;
+ }
+ .btn-pricing {
+  display: block; width: 100%; text-align: center; padding: 13px; border-radius: 12px;
+  font-weight: 600; font-size: 0.95rem; background: var(--gradient); color: #000; border: none;
+  margin-top: 24px; transition: var(--transition); font-family: var(--font);
+ }
+ .btn-pricing:hover { transform: scale(1.02); box-shadow: 0 0 25px rgba(0,242,254,0.4); }
+ .pricing-offer { text-align: center; margin-top: 40px; }
+ .pricing-offer p {
+  font-family: var(--mono); font-size: 0.88rem; color: var(--accent);
+  background: rgba(0,242,254,0.04); border: 1px solid rgba(0,242,254,0.15);
+  border-radius: 30px; padding: 12px 28px; display: inline-block;
+ }
+
+ /* FAQ */
+ .faq { position: relative; z-index: 10; padding: 100px 8%; }
+ .faq-container { max-width: 750px; margin: 60px auto 0; display: flex; flex-direction: column; }
+ .faq-item { border-bottom: 1px solid var(--glass-border); }
+ .faq-question {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0;
+  cursor: pointer; width: 100%; background: none; border: none; color: var(--text);
+  font-family: var(--font); text-align: left;
+ }
+ .faq-question-text { font-size: 1.05rem; font-weight: 600; transition: color 0.3s ease; }
+ .faq-item.open .faq-question-text { color: var(--accent); }
+ .faq-chevron { color: var(--text-muted); transition: transform 0.4s var(--ease); flex-shrink: 0; }
+ .faq-item.open .faq-chevron { transform: rotate(180deg); }
+ .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease), opacity 0.3s ease; opacity: 0; }
+ .faq-item.open .faq-answer { max-height: 300px; opacity: 1; }
+ .faq-answer-text { font-size: 0.95rem; color: var(--text-muted); line-height: 1.8; padding-bottom: 24px; }
+
+ /* CONTACT */
+ .contact { position: relative; z-index: 10; padding: 100px 8%; }
+ .contact-grid { max-width: 900px; margin: 60px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+ .contact-info h3 { font-size: 1.5rem; margin-bottom: 12px; }
+ .contact-info > p { color: var(--text-muted); margin-bottom: 32px; line-height: 1.7; }
+ .contact-item {
+  display: flex; align-items: center; gap: 18px; padding: 18px; background: var(--glass-bg);
+  border: 1px solid var(--glass-border); border-radius: 15px; transition: var(--transition); margin-bottom: 16px;
+ }
+ .contact-item:hover { transform: translateX(8px); border-color: rgba(0,242,254,0.25); }
+ .contact-item__icon {
+  width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center;
+  justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+ }
+ .contact-item__icon--wa { color: #25D366; background: rgba(37,211,102,0.08); border: 1px solid rgba(37,211,102,0.2); }
+ .contact-item__icon--email { color: var(--accent); background: rgba(0,242,254,0.06); border: 1px solid rgba(0,242,254,0.15); }
+ .contact-item__icon--social { color: var(--accent); background: rgba(0,242,254,0.06); border: 1px solid rgba(0,242,254,0.15); }
+ .contact-item__content h4 { font-size: 1rem; margin-bottom: 4px; }
+ .contact-item__content a { color: var(--text-muted); font-size: 0.9rem; transition: color 0.3s; word-break: break-all; }
+ .contact-item__content a:hover { color: var(--accent); }
+ .contact-social-links { display: flex; gap: 12px; }
+ .contact-social-links a {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--glass-border);
+  color: var(--text-muted); display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; transition: var(--transition);
+ }
+ .contact-social-links a:hover { color: var(--accent); border-color: var(--accent); }
+ .contact-form-card { padding: 35px; border-radius: var(--radius); background: var(--glass-bg); border: 1px solid var(--glass-border); }
+ .form-group { margin-bottom: 18px; }
+ .form-input {
+  width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border);
+  padding: 14px 18px; color: var(--text); border-radius: 12px; font-family: var(--font);
+  font-size: 1rem; transition: all 0.3s ease; outline: none;
+ }
+ .form-input:focus { border-color: var(--accent); box-shadow: 0 0 20px rgba(0,242,254,0.15); }
+ .form-input::placeholder { color: rgba(255,255,255,0.25); }
+ select.form-input {
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238892b0'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 20px; padding-right: 40px;
+ }
+ select.form-input option { background: #111; color: var(--text); }
+ textarea.form-input { resize: vertical; min-height: 130px; }
+ .form-error { color: #ff6b6b; font-size: 0.8rem; margin-top: 6px; display: none; }
+ .form-error.show { display: block; }
+ .form-success {
+  background: rgba(0,242,254,0.08); border: 1px solid rgba(0,242,254,0.3); color: var(--accent);
+  padding: 15px; border-radius: 12px; text-align: center; font-size: 0.95rem; display: none;
+ }
+ .form-success.show { display: block; }
+ .btn-submit {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px;
+  border-radius: 12px; font-weight: 600; font-size: 0.95rem; background: rgba(255,255,255,0.03);
+  border: 1px solid var(--glass-border); color: var(--text); font-family: var(--font); cursor: pointer;
+  position: relative; overflow: hidden; transition: var(--transition); z-index: 1;
+ }
+ .btn-submit::before {
+  content: ''; position: absolute; inset: 0; background: var(--gradient); z-index: -1;
+  transform: scaleX(0); transform-origin: right; transition: transform 0.5s var(--ease);
+ }
+ .btn-submit:hover::before { transform: scaleX(1); transform-origin: left; }
+ .btn-submit:hover { color: #000; border-color: transparent; box-shadow: 0 0 25px rgba(0,242,254,0.4); }
+
+ /* WHATSAPP FLOAT */
+ .whatsapp-float { position: fixed; bottom: 30px; right: 30px; z-index: 998; transform: scale(0); }
+ .whatsapp-float.visible { transform: scale(1); }
+ .whatsapp-float__btn {
+  width: 56px; height: 56px; border-radius: 50%; background: #25D366;
+  display: flex; align-items: center; justify-content: center; color: white; font-size: 1.4rem;
+  box-shadow: 0 4px 15px rgba(37,211,102,0.4); transition: var(--transition); position: relative;
+ }
+ .whatsapp-float__btn:hover { transform: scale(1.1); box-shadow: 0 6px 25px rgba(37,211,102,0.6); }
+ .whatsapp-float__btn::before {
+  content: ''; position: absolute; inset: -4px; border: 2px solid rgba(37,211,102,0.4);
+  border-radius: 50%; animation: pulseRing 2s ease-out infinite;
+ }
+ @keyframes pulseRing { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.5); opacity: 0; } }
+ .whatsapp-float__tooltip {
+  position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%);
+  background: white; color: #333; font-size: 12px; font-weight: 500; padding: 6px 12px;
+  border-radius: 6px; white-space: nowrap; opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+ }
+ .whatsapp-float__btn:hover + .whatsapp-float__tooltip,
+ .whatsapp-float:hover .whatsapp-float__tooltip { opacity: 1; }
+
+ /* SCROLL TO TOP */
+ .scroll-top-btn {
+  position: fixed; bottom: 30px; left: 30px; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--gradient); color: #000; font-size: 1rem; display: flex; align-items: center;
+  justify-content: center; border: none; opacity: 0; visibility: hidden; transition: var(--transition); z-index: 998;
+ }
+ .scroll-top-btn.visible { opacity: 1; visibility: visible; }
+ .scroll-top-btn:hover { transform: translateY(-4px); box-shadow: 0 0 20px rgba(0,242,254,0.5); }
+
+ /* FOOTER */
+ .footer { border-top: 1px solid var(--glass-border); padding: 60px 8% 40px; position: relative; z-index: 10; }
+ .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; max-width: 1000px; margin: 0 auto; }
+ .footer-brand .nav-logo { margin-bottom: 10px; }
+ .footer-brand__tagline { font-size: 0.9rem; color: var(--text-muted); }
+ .footer-social { display: flex; gap: 12px; margin-top: 20px; }
+ .footer-social a {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--glass-border);
+  color: var(--text-muted); display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; transition: var(--transition);
+ }
+ .footer-social a:hover { color: var(--accent); border-color: var(--accent); }
+ .footer-links h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 16px; color: var(--text); }
+ .footer-links a { display: block; font-size: 0.88rem; color: var(--text-muted); padding: 4px 0; transition: var(--transition); }
+ .footer-links a:hover { color: var(--accent); transform: translateX(4px); }
+ .footer-bottom {
+  border-top: 1px solid var(--glass-border); margin-top: 40px; padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center; max-width: 1000px;
+  margin-left: auto; margin-right: auto;
+ }
+ .footer-bottom p { font-size: 0.85rem; color: var(--text-muted); }
+ .footer-bottom .heart { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+ /* RESPONSIVE */
+ @media (max-width: 968px) {
+  .navbar { padding: 15px 20px; }
+  .navbar.scrolled { padding: 12px 20px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-cta { display: none; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 420px; }
+  .footer-grid { grid-template-columns: 1fr; text-align: center; }
+  .footer-social { justify-content: center; }
+  .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+  .steps-container { grid-template-columns: 1fr; gap: 40px; }
+  .steps-container::before { display: none; }
+ }
+ @media (max-width: 768px) {
+  .services { padding: 70px 5%; }
+  .how-it-works { padding: 70px 5%; }
+  .pricing { padding: 70px 5%; }
+  .faq { padding: 70px 5%; }
+  .contact { padding: 70px 5%; }
+  .hero { padding: 120px 5% 80px; }
+  .hero-badge { font-size: 0.7rem; padding: 6px 14px; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .service-category-header { padding: 20px 18px; }
+  .service-category-body.open { padding: 0 18px 24px; }
+  .stat-number { font-size: 2rem; }
+  .scroll-indicator { display: none; }
+ }
+ @media (max-width: 480px) {
+  .pricing-card { padding: 30px 20px; }
+  .past-work-card { padding: 18px; }
+  .pw-card-top { flex-direction: column; }
+  .contact-form-card { padding: 24px 18px; }
+  /* ISSUE 5 FIX: Mobile badge overflow */
+  .hero-badge {
+   font-size: 0.65rem;
+   padding: 6px 10px;
+   text-align: center;
+   line-height: 1.4;
+   flex-wrap: wrap;
+   justify-content: center;
+  }
+ }
+ </style>
+</head>
+<body>
+
+ <div class="loader" id="loader">
+  <div class="loader__logo"><span>S</span>urya</div>
+  <div class="loader__sub">INFOTECH</div>
+  <div class="loader__bar"><div class="loader__fill"></div></div>
+ </div>
+
+ <div class="cursor-dot" id="cursorDot"></div>
+ <div class="scroll-progress" id="scrollProgress"></div>
+ <div id="canvas-container"></div>
+
+ <!-- NAVBAR -->
+ <nav class="navbar" id="navbar" aria-label="Main navigation">
+  <a href="#home" class="nav-logo">
+   <span class="nav-logo__main"><span>S</span>urya</span>
+   <span class="nav-logo__sub"> Infotech</span>
+  </a>
+  <div class="nav-links" id="navLinks">
+   <a href="#services">Services</a>
+   <a href="#how-it-works">How It Works</a>
+   <a href="#pricing">Pricing</a>
+   <a href="#faq">FAQ</a>
+   <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Let's Talk <i class="fas fa-comment-dots"></i></a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+   <span></span><span></span><span></span>
+  </button>
+ </nav>
+
+ <!-- MOBILE MENU -->
+ <div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Home</a>
+  <a href="#services">Services</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#how-it-works">How It Works</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+ </div>
+
+ <!-- HERO -->
+ <section class="hero" id="home">
+  <div class="hero-badge reveal">
+   Launch Offer: 10% off all services | Refer &amp; earn 10% commission
+  </div>
+  <h1 class="hero-heading reveal">
+   Turning Ideas into<br>
+   <span class="gradient-text">Reality</span>
+  </h1>
+  <div class="hero-typing reveal">
+   We build <span class="typed-text cursor-blink" id="typedText"></span>
+  </div>
+  <p class="hero-desc reveal">
+   Premium quality websites for every occasion — from college projects to café menus, love proposals to business portfolios. Student-friendly prices, delivered in 24 hours, with unlimited revisions.
+  </p>
+  <div class="hero-buttons reveal">
+   <a href="#services" class="btn"><i class="fas fa-arrow-down"></i> Explore Services</a>
+   <a href="#contact" class="btn btn--accent"><i class="fas fa-comment-dots"></i> Let's Talk</a>
+   <a href="https://wa.me/918096484768?text=Hi%20Surya%20Infotech!%20I'm%20interested%20in%20getting%20a%20website%20built." target="_blank" class="btn btn--whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+  </div>
+  <div class="hero-socials reveal">
+   <a href="https://instagram.com/suryaInfotech.in" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+   <a href="https://github.com/SuryaInfotech1" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+   <a href="https://wa.me/918096484768" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <div class="scroll-indicator reveal">
+   <div class="scroll-indicator__mouse"><div class="scroll-indicator__dot"></div></div>
+   <span class="scroll-indicator__text">scroll to explore</span>
+  </div>
+ </section>
+
+ <!-- SERVICES -->
+ <section class="services" id="services">
+  <div class="section-header">
+   <p class="section-label reveal">What We Build</p>
+   <h2 class="section-title reveal">Our Services</h2>
+   <p class="section-subtitle reveal">Click any service to explore what we offer. Every category is crafted with premium quality at student-friendly prices.</p>
+  </div>
+  <div class="services-container">
+
+   <div class="service-category-card reveal" id="svc-academic">
+    <button class="service-category-header" aria-expanded="false" aria-label="Toggle Academic Projects">
+     <div class="service-header-left">
+      <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div class="service-text">
+       <h3>Academic Projects</h3>
+       <p>College projects, IEEE papers &amp; final year submissions</p>
+      </div>
+     </div>
+     <i class="fas fa-chevron-down service-chevron"></i>
+    </button>
+    <div class="service-category-body">
+     <hr class="service-body-divider">
+     <div class="sub-items-list">
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Final Year Projects</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Mini Projects</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> IEEE Publication Projects</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Group Projects</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Individual Projects</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Internship Project Websites</div>
+      <a href="https://wa.me/918096484768?text=Hi!%20I%20have%20a%20custom%20project%20to%20discuss." target="_blank" class="sub-item sub-item--connect"><i class="fas fa-angle-right"></i> Don't see yours? Let's connect and discuss →</a>
+     </div>
+     <button class="past-works-btn" aria-label="Toggle past works">
+      <i class="fas fa-folder-open"></i> Past Works (7) <i class="fas fa-chevron-down pw-chevron"></i>
+     </button>
+     <div class="past-works-panel">
+      <div class="past-works-grid">
+       <div class="past-work-card">
+        <div class="pw-card-top">
+         <h4>Emergency Blood Availability System</h4>
+         <a href="https://suryainfotech1.github.io/BloodAvail-Project" target="_blank" class="pw-card-link">View Project →</a>
+        </div>
+        <p class="pw-card-desc">A centralized web platform designed to provide real-time blood availability information during medical emergencies.</p>
+        <div class="pw-card-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Spring Boot</span><span>MySQL</span><span>REST API</span></div>
+       </div>
+       <div class="past-work-card">
+        <div class="pw-card-top">
+         <h4>Vitamin Deficiency &amp; Food Recommendation System</h4>
+         <a href="https://suryainfotech1.github.io/Vitamin-Project" target="_blank" class="pw-card-link">View Project →</a>
+        </div>
+        <p class="pw-card-desc">An ML-powered health system that identifies potential vitamin deficiencies based on user-reported symptoms and dietary habits.</p>
+        <div class="pw-card-tags"><span>Python</span><span>Flask</span><span>Scikit-learn</span><span>Pandas</span><span>NumPy</span><span>Machine Learning</span></div>
+       </div>
+       <div class="past-work-card">
+        <div class="pw-card-top">
+         <h4>Lifeline: Health Assistance Web Application</h4>
+         <a href="https://suryainfotech1.github.io/LifeLine-Project" target="_blank" class="pw-card-link">View Project →</a>
+        </div>
+        <p class="pw-card-desc">A rule-based health assistance platform where users enter symptoms and receive structured suggestions for possible health conditions.</p>
+        <div class="pw-card-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>Express.js</span><span>MySQL</span></div>
+       </div>
+       <div class="past-work-card">
+        <div class="pw-card-top">
+         <h4>Image to Pencil Sketch Converter</h4>
+         <a href="https://suryainfotech1.github.io/PencilSketch-Project" target="_blank" class="pw-card-link">View Project →</a>
+        </div>
+        <p class="pw-card-desc">A Python-based desktop application that converts digital photographs into realistic pencil sketch artwork using image processing techniques.</p>
+        <div class="pw-card-tags"><span>Python</span><span>OpenCV</span><span>NumPy</span></div>
+       </div>
+       <div class="past-work-card">
+        <div class="pw-card-top">
+         <h4>Word-to-Vector Conversion Using Gensim Word2Vec</h4>
+         <a href="https://suryainfotech1.github.io/Vector-Project" target="_blank" class="pw-card-link">View Project →</a>
+        </div>
+        <p class="pw-card-desc">An NLP project that generates semantic word embeddings using the Word2Vec model trained on Amazon review data.</p>
+        <div class="pw-card-tags"><span>Python</span><span>Gensim</span><span>Word2Vec</span><span>NLP</span><span>Pandas</span><span>NLTK</span></div>
+       </div>
+       <div class="past-work-card">
+        <div class="pw-card-top">
+         <h4>Lung Cancer Risk Prediction System</h4>
+         <a href="https://suryainfotech1.github.io/LungCancer-Project" target="_blank" class="pw-card-link">View Project →</a>
+        </div>
+        <p class="pw-card-desc">A machine learning system using multiple classifiers for lung cancer risk assessment with explainable AI using LIME and SHAP.</p>
+        <div class="pw-card-tags"><span>Python</span><span>Flask</span><span>XGBoost</span><span>Scikit-learn</span><span>SHAP</span><span>LIME</span></div>
+       </div>
+       <div class="past-work-card">
+        <div class="pw-card-top">
+         <h4>Air Quality Monitoring &amp; Prediction System</h4>
+         <a href="https://suryainfotech1.github.io/AirQuality-Project" target="_blank" class="pw-card-link">View Project →</a>
+        </div>
+        <p class="pw-card-desc">A machine learning system to monitor and predict air quality levels based on environmental pollutant data.</p>
+        <div class="pw-card-tags"><span>Python</span><span>Machine Learning</span><span>Data Analysis</span></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="service-category-card reveal" id="svc-celebration">
+    <button class="service-category-header" aria-expanded="false" aria-label="Toggle Celebration and Wishes">
+     <div class="service-header-left">
+      <div class="service-icon"><i class="fas fa-cake-candles"></i></div>
+      <div class="service-text">
+       <h3>Celebration &amp; Wishes</h3>
+       <p>Make every special moment unforgettable online</p>
+      </div>
+     </div>
+     <i class="fas fa-chevron-down service-chevron"></i>
+    </button>
+    <div class="service-category-body">
+     <hr class="service-body-divider">
+     <div class="sub-items-list">
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Birthday Wish Pages</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Festival Greeting Pages (Diwali, Christmas, Eid &amp; more)</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Farewell &amp; Goodbye Pages</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Thank You &amp; Appreciation Pages</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Anniversary Surprise Pages</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> New Year Celebration Pages</div>
+      <a href="https://wa.me/918096484768?text=Hi!%20I%20have%20a%20custom%20project%20to%20discuss." target="_blank" class="sub-item sub-item--connect"><i class="fas fa-angle-right"></i> Don't see yours? Let's connect →</a>
+     </div>
+     <button class="past-works-btn" aria-label="Toggle past works">
+      <i class="fas fa-folder-open"></i> Past Works (0) <i class="fas fa-chevron-down pw-chevron"></i>
+     </button>
+     <div class="past-works-panel">
+      <div class="past-works-empty">
+       <i class="fas fa-rocket"></i>
+       <h5>Demo Projects Coming Soon!</h5>
+       <p>Be our first client in this category and get featured here.</p>
+       <a href="https://wa.me/918096484768?text=Hi!%20I%20want%20to%20be%20your%20first%20client%20for%20Celebration%20%26%20Wishes!" target="_blank" class="btn-first-client">Be Our First Client</a>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="service-category-card reveal" id="svc-personal">
+    <button class="service-category-header" aria-expanded="false" aria-label="Toggle Personal and Emotional">
+     <div class="service-header-left">
+      <div class="service-icon"><i class="fas fa-heart"></i></div>
+      <div class="service-text">
+       <h3>Personal &amp; Emotional</h3>
+       <p>Say what words alone can't express</p>
+      </div>
+     </div>
+     <i class="fas fa-chevron-down service-chevron"></i>
+    </button>
+    <div class="service-category-body">
+     <hr class="service-body-divider">
+     <div class="sub-items-list">
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Love Proposal Websites</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Sorry &amp; Apology Pages</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Memorial &amp; Tribute Websites</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Friendship Day Pages</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Confession Pages</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Romantic Surprise Pages</div>
+      <a href="https://wa.me/918096484768?text=Hi!%20I%20have%20a%20custom%20project%20to%20discuss." target="_blank" class="sub-item sub-item--connect"><i class="fas fa-angle-right"></i> Don't see yours? Let's connect →</a>
+     </div>
+     <button class="past-works-btn" aria-label="Toggle past works">
+      <i class="fas fa-folder-open"></i> Past Works (0) <i class="fas fa-chevron-down pw-chevron"></i>
+     </button>
+     <div class="past-works-panel">
+      <div class="past-works-empty">
+       <i class="fas fa-rocket"></i>
+       <h5>Demo Projects Coming Soon!</h5>
+       <p>Be our first client in this category and get featured here.</p>
+       <a href="https://wa.me/918096484768?text=Hi!%20I%20want%20to%20be%20your%20first%20client%20for%20Personal%20%26%20Emotional!" target="_blank" class="btn-first-client">Be Our First Client</a>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="service-category-card reveal" id="svc-professional">
+    <button class="service-category-header" aria-expanded="false" aria-label="Toggle Professional and Business">
+     <div class="service-header-left">
+      <div class="service-icon"><i class="fas fa-briefcase"></i></div>
+      <div class="service-text">
+       <h3>Professional &amp; Business</h3>
+       <p>Your online presence, crafted to impress</p>
+      </div>
+     </div>
+     <i class="fas fa-chevron-down service-chevron"></i>
+    </button>
+    <div class="service-category-body">
+     <hr class="service-body-divider">
+     <div class="sub-items-list">
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Personal Portfolio Websites</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Resume &amp; CV Websites</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Freelancer Showcase Pages</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Small Business Landing Pages</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Professional Bio Pages</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Startup Landing Pages</div>
+      <a href="https://wa.me/918096484768?text=Hi!%20I%20have%20a%20custom%20project%20to%20discuss." target="_blank" class="sub-item sub-item--connect"><i class="fas fa-angle-right"></i> Don't see yours? Let's connect →</a>
+     </div>
+     <button class="past-works-btn" aria-label="Toggle past works">
+      <i class="fas fa-folder-open"></i> Past Works (2) <i class="fas fa-chevron-down pw-chevron"></i>
+     </button>
+     <div class="past-works-panel">
+      <div class="past-works-grid">
+       <div class="past-work-card">
+        <div class="pw-card-top">
+         <h4>Personal Portfolio — Version 1</h4>
+         <a href="https://suryainfotech1.github.io/Portfolio1" target="_blank" class="pw-card-link">View Project →</a>
+        </div>
+        <p class="pw-card-desc">A clean and modern personal developer portfolio website showcasing projects, skills, and professional background.</p>
+        <div class="pw-card-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+       </div>
+       <div class="past-work-card">
+        <div class="pw-card-top">
+         <h4>Personal Portfolio — Version 2</h4>
+         <a href="https://suryainfotech1.github.io/Portfolio2" target="_blank" class="pw-card-link">View Project →</a>
+        </div>
+        <p class="pw-card-desc">An upgraded portfolio with enhanced animations and improved visual hierarchy.</p>
+        <div class="pw-card-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="service-category-card reveal" id="svc-business">
+    <button class="service-category-header" aria-expanded="false" aria-label="Toggle Business Showcase">
+     <div class="service-header-left">
+      <div class="service-icon"><i class="fas fa-store"></i></div>
+      <div class="service-text">
+       <h3>Business Showcase</h3>
+       <p>Put your business on the digital map</p>
+      </div>
+     </div>
+     <i class="fas fa-chevron-down service-chevron"></i>
+    </button>
+    <div class="service-category-body">
+     <hr class="service-body-divider">
+     <div class="sub-items-list">
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Café &amp; Coffee Shop Menu Sites</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Restaurant Menu Websites</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Product Showcase Pages</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Small Shop Digital Presence</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Coming Soon / Launch Pages</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Local Business Landing Pages</div>
+      <a href="https://wa.me/918096484768?text=Hi!%20I%20have%20a%20custom%20project%20to%20discuss." target="_blank" class="sub-item sub-item--connect"><i class="fas fa-angle-right"></i> Don't see yours? Let's connect →</a>
+     </div>
+     <button class="past-works-btn" aria-label="Toggle past works">
+      <i class="fas fa-folder-open"></i> Past Works (1) <i class="fas fa-chevron-down pw-chevron"></i>
+     </button>
+     <div class="past-works-panel">
+      <div class="past-works-grid">
+       <div class="past-work-card">
+        <div class="pw-card-top">
+         <h4>Digital Canteen Management System</h4>
+         <a href="https://digitalcanteen.netlify.app/" target="_blank" class="pw-card-link">View Project →</a>
+        </div>
+        <p class="pw-card-desc">A full-stack web application for online food ordering from a college canteen with real-time order tracking.</p>
+        <div class="pw-card-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>MySQL</span></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="service-category-card reveal" id="svc-events">
+    <button class="service-category-header" aria-expanded="false" aria-label="Toggle Events and Invitations">
+     <div class="service-header-left">
+      <div class="service-icon"><i class="fas fa-gem"></i></div>
+      <div class="service-text">
+       <h3>Events &amp; Invitations</h3>
+       <p>Digital invitations that guests will remember</p>
+      </div>
+     </div>
+     <i class="fas fa-chevron-down service-chevron"></i>
+    </button>
+    <div class="service-category-body">
+     <hr class="service-body-divider">
+     <div class="sub-items-list">
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Wedding Invitation Websites</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Engagement Announcement Pages</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Birthday Party Invitations</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Sangeet &amp; Mehendi Invites</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Corporate Event Pages</div>
+      <div class="sub-item"><i class="fas fa-angle-right"></i> Reunion &amp; Alumni Meetup Sites</div>
+      <a href="https://wa.me/918096484768?text=Hi!%20I%20have%20a%20custom%20project%20to%20discuss." target="_blank" class="sub-item sub-item--connect"><i class="fas fa-angle-right"></i> Don't see yours? Let's connect →</a>
+     </div>
+     <button class="past-works-btn" aria-label="Toggle past works">
+      <i class="fas fa-folder-open"></i> Past Works (0) <i class="fas fa-chevron-down pw-chevron"></i>
+     </button>
+     <div class="past-works-panel">
+      <div class="past-works-empty">
+       <i class="fas fa-rocket"></i>
+       <h5>Demo Projects Coming Soon!</h5>
+       <p>Be our first client in this category and get featured here.</p>
+       <a href="https://wa.me/918096484768?text=Hi!%20I%20want%20to%20be%20your%20first%20client%20for%20Events%20%26%20Invitations!" target="_blank" class="btn-first-client">Be Our First Client</a>
+      </div>
+     </div>
+    </div>
+   </div>
+
+  </div>
+ </section>
+
+ <!-- STATS -->
+ <section class="stats" id="stats">
+  <div class="stats-grid">
+   <div class="stat reveal">
+    <span class="stat-number" data-target="15" data-suffix="+">0</span>
+    <span class="stat-label">Projects Delivered</span>
+   </div>
+   <div class="stat reveal">
+    <span class="stat-number" data-target="10" data-suffix="+">0</span>
+    <span class="stat-label">Happy Clients</span>
+   </div>
+   <div class="stat reveal">
+    <span class="stat-number">24hr</span>
+    <span class="stat-label">Avg. Delivery</span>
+   </div>
+   <div class="stat reveal">
+    <span class="stat-number">∞</span>
+    <span class="stat-label">Free Revisions</span>
+   </div>
+  </div>
+ </section>
+
+ <!-- HOW IT WORKS -->
+ <section class="how-it-works" id="how-it-works">
+  <div class="section-header">
+   <p class="section-label reveal">The Process</p>
+   <h2 class="section-title reveal">How It Works</h2>
+   <p class="section-subtitle reveal">From your idea to a live website in 4 simple steps.</p>
+  </div>
+  <div class="steps-container">
+   <div class="step reveal">
+    <div class="step-circle">01</div>
+    <h3 class="step-title">Share Your Idea</h3>
+    <p class="step-desc">Tell us what you need on WhatsApp — we respond within minutes.</p>
+   </div>
+   <div class="step reveal">
+    <div class="step-circle">02</div>
+    <h3 class="step-title">We Design &amp; Build</h3>
+    <p class="step-desc">Our team crafts a stunning, responsive website tailored to your requirements.</p>
+   </div>
+   <div class="step reveal">
+    <div class="step-circle">03</div>
+    <h3 class="step-title">Review &amp; Revise</h3>
+    <p class="step-desc">Preview your website and request unlimited modifications until satisfied.</p>
+   </div>
+   <div class="step reveal">
+    <div class="step-circle">04</div>
+    <h3 class="step-title">Go Live!</h3>
+    <p class="step-desc">Your website goes live on a shareable link with full source code ownership.</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- PRICING -->
+ <section class="pricing" id="pricing">
+  <div class="section-header">
+   <h2 class="section-title reveal">Simple Pricing</h2>
+   <p class="section-subtitle reveal">Premium quality. Student-friendly prices. No hidden costs.</p>
+   <p class="pricing-subtitle-extra reveal">Why pay ₹10,000 when we deliver the same quality starting at ₹799?</p>
+  </div>
+  <div class="pricing-grid">
+   <div class="pricing-card reveal">
+    <div class="pricing-card__icon"><i class="fas fa-graduation-cap"></i></div>
+    <h3 class="pricing-card__name">Academic Projects</h3>
+    <p class="pricing-card__price-label">starting from</p>
+    <div class="pricing-card__price">₹2,499</div>
+    <p class="pricing-card__subtitle">Project + Basic Documentation</p>
+    <hr class="pricing-divider">
+    <ul class="pricing-features">
+     <li><i class="fas fa-check"></i> Complete project development</li>
+     <li><i class="fas fa-check"></i> Technology of your choice</li>
+     <li><i class="fas fa-check"></i> Basic documentation included</li>
+     <li><i class="fas fa-check"></i> Responsive design</li>
+     <li><i class="fas fa-check"></i> Source code delivery</li>
+     <li><i class="fas fa-check"></i> Unlimited revisions</li>
+     <li><i class="fas fa-check"></i> 24-hour delivery</li>
+    </ul>
+    <div class="pricing-note">📄 Full IEEE documentation: ₹3,499</div>
+    <a href="https://wa.me/918096484768?text=Hi%20Surya%20Infotech!%20I'm%20interested%20in%20getting%20an%20Academic%20Project." target="_blank" class="btn-pricing">Get Started</a>
+   </div>
+   <div class="pricing-card pricing-card--featured reveal">
+    <span class="pricing-badge">Most Popular</span>
+    <div class="pricing-card__icon"><i class="fas fa-user-tie"></i></div>
+    <h3 class="pricing-card__name">Portfolio Websites</h3>
+    <p class="pricing-card__price-label">starting from</p>
+    <div class="pricing-card__price">₹799</div>
+    <p class="pricing-card__subtitle">Professional online presence</p>
+    <hr class="pricing-divider">
+    <ul class="pricing-features">
+     <li><i class="fas fa-check"></i> Custom design (not a template)</li>
+     <li><i class="fas fa-check"></i> About &amp; skills sections</li>
+     <li><i class="fas fa-check"></i> Projects showcase</li>
+     <li><i class="fas fa-check"></i> Contact integration</li>
+     <li><i class="fas fa-check"></i> Mobile-first responsive</li>
+     <li><i class="fas fa-check"></i> SEO meta tags</li>
+     <li><i class="fas fa-check"></i> Unlimited revisions</li>
+     <li><i class="fas fa-check"></i> 24-hour delivery</li>
+    </ul>
+    <a href="https://wa.me/918096484768?text=Hi%20Surya%20Infotech!%20I'm%20interested%20in%20getting%20a%20Portfolio%20Website." target="_blank" class="btn-pricing">Get Started</a>
+   </div>
+   <div class="pricing-card reveal">
+    <div class="pricing-card__icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+    <h3 class="pricing-card__name">All Other Websites</h3>
+    <p class="pricing-card__price-label">starting from</p>
+    <div class="pricing-card__price">₹999</div>
+    <p class="pricing-card__subtitle">Birthday, proposals, menus &amp; more</p>
+    <hr class="pricing-divider">
+    <ul class="pricing-features">
+     <li><i class="fas fa-check"></i> Custom themed design</li>
+     <li><i class="fas fa-check"></i> Beautiful animations</li>
+     <li><i class="fas fa-check"></i> Fully responsive layout</li>
+     <li><i class="fas fa-check"></i> Content as you provide</li>
+     <li><i class="fas fa-check"></i> Shareable link</li>
+     <li><i class="fas fa-check"></i> Unlimited revisions</li>
+     <li><i class="fas fa-check"></i> 24-hour delivery</li>
+    </ul>
+    <div class="pricing-note">Includes: Birthday wishes, Love proposals, Café menus, Wedding invites &amp; more</div>
+    <a href="https://wa.me/918096484768?text=Hi%20Surya%20Infotech!%20I'm%20interested%20in%20getting%20a%20website." target="_blank" class="btn-pricing">Get Started</a>
+   </div>
+  </div>
+  <div class="pricing-offer reveal">
+   <p>🚀 Launch Offer: Get 10% off your first order | Refer a friend and earn 10% commission</p>
+  </div>
+ </section>
+
+ <!-- FAQ -->
+ <section class="faq" id="faq">
+  <div class="section-header">
+   <p class="section-label reveal">FAQ</p>
+   <h2 class="section-title reveal">Frequently Asked Questions</h2>
+   <p class="section-subtitle reveal">Everything you need to know before getting started.</p>
+  </div>
+  <div class="faq-container">
+   <div class="faq-item reveal">
+    <button class="faq-question" aria-expanded="false">
+     <span class="faq-question-text">How long does it take to get my website?</span>
+     <i class="fas fa-chevron-down faq-chevron"></i>
+    </button>
+    <div class="faq-answer">
+     <p class="faq-answer-text">Most projects are delivered within 24 hours. Complex academic projects may take 48–72 hours. We always give a clear timeline before starting.</p>
+    </div>
+   </div>
+   <div class="faq-item reveal">
+    <button class="faq-question" aria-expanded="false">
+     <span class="faq-question-text">What do I need to provide?</span>
+     <i class="fas fa-chevron-down faq-chevron"></i>
+    </button>
+    <div class="faq-answer">
+     <p class="faq-answer-text">Just share your idea, text content, photos, and preferences. We'll guide you through the process step by step on WhatsApp.</p>
+    </div>
+   </div>
+   <div class="faq-item reveal">
+    <button class="faq-question" aria-expanded="false">
+     <span class="faq-question-text">Can I request changes after delivery?</span>
+     <i class="fas fa-chevron-down faq-chevron"></i>
+    </button>
+    <div class="faq-answer">
+     <p class="faq-answer-text">Absolutely. We offer unlimited revisions at no extra cost until you are completely satisfied.</p>
+    </div>
+   </div>
+   <div class="faq-item reveal">
+    <button class="faq-question" aria-expanded="false">
+     <span class="faq-question-text">Do you provide hosting?</span>
+     <i class="fas fa-chevron-down faq-chevron"></i>
+    </button>
+    <div class="faq-answer">
+     <p class="faq-answer-text">We deploy on free platforms like GitHub Pages or Vercel at no additional cost. Custom domain support coming soon.</p>
+    </div>
+   </div>
+   <div class="faq-item reveal">
+    <button class="faq-question" aria-expanded="false">
+     <span class="faq-question-text">What technologies do you use?</span>
+     <i class="fas fa-chevron-down faq-chevron"></i>
+    </button>
+    <div class="faq-answer">
+     <p class="faq-answer-text">HTML, CSS, JavaScript, Python, Flask, Node.js, React, Spring Boot, and more — we choose the best tech for your project.</p>
+    </div>
+   </div>
+   <div class="faq-item reveal">
+    <button class="faq-question" aria-expanded="false">
+     <span class="faq-question-text">How do I pay?</span>
+     <i class="fas fa-chevron-down faq-chevron"></i>
+    </button>
+    <div class="faq-answer">
+     <p class="faq-answer-text">We accept UPI, bank transfer, and other Indian payment methods. 50% advance to start, 50% on delivery.</p>
+    </div>
+   </div>
+   <div class="faq-item reveal">
+    <button class="faq-question" aria-expanded="false">
+     <span class="faq-question-text">What if I'm not satisfied with the design?</span>
+     <i class="fas fa-chevron-down faq-chevron"></i>
+    </button>
+    <div class="faq-answer">
+     <p class="faq-answer-text">Unlimited revisions until you love it. We don't consider a project complete until you fully approve it.</p>
+    </div>
+   </div>
+   <div class="faq-item reveal">
+    <button class="faq-question" aria-expanded="false">
+     <span class="faq-question-text">How does the referral program work?</span>
+     <i class="fas fa-chevron-down faq-chevron"></i>
+    </button>
+    <div class="faq-answer">
+     <p class="faq-answer-text">Refer a friend — when they order, you earn 10% commission. No limit on referrals.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- CONTACT -->
+ <section class="contact" id="contact">
+  <div class="section-header">
+   <p class="section-label reveal">Get In Touch</p>
+   <h2 class="section-title reveal">Let's Build Something Amazing</h2>
+   <p class="section-subtitle reveal">Have an idea? Tell us about it and we'll turn it into reality.</p>
+  </div>
+  <div class="contact-grid">
+   <div class="contact-info reveal">
+    <h3>Ready When You Are</h3>
+    <p>Whether you have a detailed brief or just a rough idea — reach out. We respond within minutes on WhatsApp.</p>
+    <div class="contact-item">
+     <div class="contact-item__icon contact-item__icon--wa"><i class="fab fa-whatsapp"></i></div>
+     <div class="contact-item__content">
+      <h4>WhatsApp</h4>
+      <a href="tel:+918096484768">+91 8096484768</a>
+     </div>
+    </div>
+    <div class="contact-item">
+     <div class="contact-item__icon contact-item__icon--email"><i class="fas fa-envelope"></i></div>
+     <div class="contact-item__content">
+      <h4>Email</h4>
+      <a href="mailto:suryaInfotech.connect@gmail.com">suryaInfotech.connect@gmail.com</a>
+     </div>
+    </div>
+    <div class="contact-item">
+     <div class="contact-item__icon contact-item__icon--social"><i class="fas fa-share-nodes"></i></div>
+     <div class="contact-item__content">
+      <h4>Follow Us</h4>
+      <div class="contact-social-links">
+       <a href="https://instagram.com/suryaInfotech.in" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+       <a href="https://github.com/SuryaInfotech1" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+       <a href="https://wa.me/918096484768" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="contact-form-card reveal">
+    <form id="contactForm" novalidate>
+     <div class="form-group">
+      <input type="text" class="form-input" id="formName" placeholder="Your Name" required>
+      <p class="form-error" id="nameError">Please enter at least 2 characters.</p>
+     </div>
+     <div class="form-group">
+      <input type="email" class="form-input" id="formEmail" placeholder="Your Email" required>
+      <p class="form-error" id="emailError">Please enter a valid email address.</p>
+     </div>
+     <div class="form-group">
+      <select class="form-input" id="formService">
+       <option value="" disabled selected>Select a Service</option>
+       <option value="Academic Projects">Academic Projects</option>
+       <option value="Celebration & Wishes">Celebration &amp; Wishes</option>
+       <option value="Personal & Emotional">Personal &amp; Emotional</option>
+       <option value="Professional & Business">Professional &amp; Business</option>
+       <option value="Business Showcase">Business Showcase</option>
+       <option value="Events & Invitations">Events &amp; Invitations</option>
+       <option value="Other">Other</option>
+      </select>
+     </div>
+     <div class="form-group">
+      <textarea class="form-input" id="formMessage" placeholder="Tell us about your project..." required></textarea>
+      <p class="form-error" id="messageError">Please enter at least 10 characters.</p>
+     </div>
+     <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+     <div class="form-success" id="formSuccess">✓ Message sent! We'll get back to you shortly.</div>
+    </form>
+   </div>
+  </div>
+ </section>
+
+ <div class="whatsapp-float" id="whatsappFloat">
+  <a href="https://wa.me/918096484768?text=Hi%20Surya%20Infotech!%20I'm%20interested%20in%20getting%20a%20website%20built." target="_blank" class="whatsapp-float__btn" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <span class="whatsapp-float__tooltip">Chat with us!</span>
+ </div>
+
+ <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+ <!-- FOOTER -->
+ <footer class="footer">
+  <div class="footer-grid">
+   <div class="footer-brand">
+    <a href="#home" class="nav-logo">
+     <span class="nav-logo__main"><span>S</span>urya</span>
+     <span class="nav-logo__sub"> Infotech</span>
+    </a>
+    <p class="footer-brand__tagline">Turning Ideas into Reality</p>
+    <div class="footer-social">
+     <a href="https://instagram.com/suryaInfotech.in" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+     <a href="https://github.com/SuryaInfotech1" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+     <a href="https://wa.me/918096484768" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+   </div>
+   <div class="footer-links">
+    <h4>Quick Links</h4>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+   </div>
+   <div class="footer-links">
+    <h4>Services</h4>
+    <a href="#services">Academic Projects</a>
+    <a href="#services">Celebration &amp; Wishes</a>
+    <a href="#services">Personal &amp; Emotional</a>
+    <a href="#services">Professional &amp; Business</a>
+    <a href="#services">Business Showcase</a>
+    <a href="#services">Events &amp; Invitations</a>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <p>&copy; 2025 Surya Infotech. All rights reserved.</p>
+   <p>Made with <span class="heart">❤️</span> by Surya Infotech</p>
+  </div>
+ </footer>
+
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+ <script>
+ (function() {
+  'use strict';
+  var isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+
+  function initHeroAnimations() {
+   if (typeof gsap !== 'undefined') {
+    gsap.to('.hero .reveal', {
+     opacity: 1, y: 0, duration: 0.9, stagger: 0.15, ease: 'power3.out', delay: 0.1
+    });
+    gsap.from('.navbar', {
+     y: -30, duration: 0.6, delay: 0.2, ease: 'power3.out'
+    });
+   } else {
+    document.querySelectorAll('.hero .reveal').forEach(function(el) {
+     el.style.opacity = '1'; el.style.transform = 'translateY(0)';
+    });
+   }
+  }
+
+  /* LOADER */
+  var loader = document.getElementById('loader');
+  window.addEventListener('load', function() {
+   setTimeout(function() {
+    loader.classList.add('hidden');
+    document.body.style.overflow = '';
+    initHeroAnimations();
+   }, 2200);
+  });
+
+  /* ISSUE 1 FIX: Safety fallback changed from 5000 to 3000 */
+  setTimeout(function() {
+   document.querySelectorAll('.hero .reveal').forEach(function(el) {
+    if (window.getComputedStyle(el).opacity === '0') {
+     el.style.opacity = '1'; el.style.transform = 'translateY(0)';
+    }
+   });
+   if (loader && !loader.classList.contains('hidden')) loader.classList.add('hidden');
+  }, 3000);
+
+  /* CURSOR */
+  var cursorDot = document.getElementById('cursorDot');
+  if (!isTouchDevice && cursorDot) {
+   document.addEventListener('mousemove', function(e) {
+    cursorDot.style.left = e.clientX + 'px';
+    cursorDot.style.top = e.clientY + 'px';
+   }, { passive: true });
+   var interactiveSelectors = 'a, button, input, textarea, select, .service-category-header, .past-work-card, .pricing-card, .past-works-btn, .faq-question';
+   document.addEventListener('mouseover', function(e) {
+    if (e.target.closest(interactiveSelectors)) cursorDot.classList.add('hover');
+   }, { passive: true });
+   document.addEventListener('mouseout', function(e) {
+    if (e.target.closest(interactiveSelectors)) cursorDot.classList.remove('hover');
+   }, { passive: true });
+  } else if (cursorDot) { cursorDot.style.display = 'none'; }
+
+  /* NAVBAR SCROLL & PROGRESS */
+  var navbar = document.getElementById('navbar');
+  var scrollProgress = document.getElementById('scrollProgress');
+  var scrollTopBtn = document.getElementById('scrollTopBtn');
+  var navLinksAll = document.querySelectorAll('.nav-links a');
+  var sections = document.querySelectorAll('section[id]');
+
+  window.addEventListener('scroll', function() {
+   var scrollY = window.scrollY;
+   var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+   var scrollPercent = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+   if (scrollY > 50) { navbar.classList.add('scrolled'); } else { navbar.classList.remove('scrolled'); }
+   if (scrollProgress) scrollProgress.style.width = scrollPercent + '%';
+   if (scrollTopBtn) { if (scrollY > 500) { scrollTopBtn.classList.add('visible'); } else { scrollTopBtn.classList.remove('visible'); } }
+   var current = '';
+   sections.forEach(function(section) { if (scrollY >= section.offsetTop - 120) current = section.getAttribute('id'); });
+   navLinksAll.forEach(function(link) {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+   });
+  }, { passive: true });
+
+  /* HAMBURGER */
+  var hamburger = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  if (hamburger && mobileMenu) {
+   hamburger.addEventListener('click', function() {
+    hamburger.classList.toggle('active'); mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+   });
+   mobileMenu.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() {
+     hamburger.classList.remove('active'); mobileMenu.classList.remove('open'); document.body.style.overflow = '';
+    });
+   });
+  }
+
+  /* TYPING */
+  var typedTextEl = document.getElementById('typedText');
+  var phrases = ['Academic Project Websites.','Birthday Surprise Pages.','Love Proposal Sites.','Portfolio Websites.','Restaurant Menu Sites.','Wedding Invitation Pages.','Coming Soon Pages.'];
+  var phraseIndex = 0, charIndex = 0, isDeleting = false, typeSpeed = 100;
+  function typeEffect() {
+   if (!typedTextEl) return;
+   var current = phrases[phraseIndex];
+   if (isDeleting) { typedTextEl.textContent = current.substring(0, charIndex - 1); charIndex--; typeSpeed = 50; }
+   else { typedTextEl.textContent = current.substring(0, charIndex + 1); charIndex++; typeSpeed = 100; }
+   if (!isDeleting && charIndex === current.length) { typeSpeed = 2000; isDeleting = true; }
+   else if (isDeleting && charIndex === 0) { isDeleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; typeSpeed = 400; }
+   setTimeout(typeEffect, typeSpeed);
+  }
+  /* ISSUE 2 FIX: Typing effect delay changed from 2400 to 2800 */
+  setTimeout(typeEffect, 2800);
+
+  /* THREE.JS */
+  var canvasContainer = document.getElementById('canvas-container');
+  if (canvasContainer && typeof THREE !== 'undefined') {
+   var scene = new THREE.Scene();
+   var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+   camera.position.z = 30;
+   var renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+   renderer.setSize(window.innerWidth, window.innerHeight);
+   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+   canvasContainer.appendChild(renderer.domElement);
+   var isMob = window.innerWidth < 768;
+   var pCount = isMob ? 500 : 1200;
+   var pGeo = new THREE.BufferGeometry();
+   var pos = new Float32Array(pCount * 3);
+   for (var i = 0; i < pCount * 3; i++) pos[i] = (Math.random() - 0.5) * 100;
+   pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+   var pMat = new THREE.PointsMaterial({ size: 0.08, color: 0x00f2fe, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending });
+   var particles = new THREE.Points(pGeo, pMat); scene.add(particles);
+   var icoGeo = new THREE.IcosahedronGeometry(8, 1);
+   var icoMat = new THREE.MeshBasicMaterial({ wireframe: true, color: 0x4facfe, transparent: true, opacity: 0.04 });
+   var shapeMesh = new THREE.Mesh(icoGeo, icoMat); scene.add(shapeMesh);
+   var tX = 0, tY = 0;
+   document.addEventListener('mousemove', function(e) {
+    tX = (e.clientX / window.innerWidth - 0.5) * 0.008;
+    tY = (e.clientY / window.innerHeight - 0.5) * 0.008;
+   }, { passive: true });
+   function animThree() {
+    requestAnimationFrame(animThree);
+    particles.rotation.y += 0.0004; particles.rotation.x += 0.0002;
+    shapeMesh.rotation.y += 0.002; shapeMesh.rotation.x += 0.001;
+    camera.position.x += (tX * 30 - camera.position.x) * 0.04;
+    camera.position.y += (-tY * 30 - camera.position.y) * 0.04;
+    renderer.render(scene, camera);
+   }
+   animThree();
+   window.addEventListener('resize', function() {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight);
+   });
+  }
+
+  /* GSAP SCROLL ANIMATIONS */
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+   gsap.registerPlugin(ScrollTrigger);
+   setTimeout(function() {
+    gsap.utils.toArray('.reveal').forEach(function(el) {
+     if (el.closest('.hero')) return;
+     gsap.to(el, {
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+      opacity: 1, y: 0, duration: 0.8, ease: 'power3.out'
+     });
+    });
+    gsap.utils.toArray('.stat-number[data-target]').forEach(function(el) {
+     var target = parseInt(el.getAttribute('data-target'));
+     var suffix = el.getAttribute('data-suffix') || '';
+     gsap.to(el, {
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+      innerText: target, duration: 2, ease: 'power2.out', snap: { innerText: 1 },
+      onUpdate: function() { el.textContent = Math.round(parseFloat(el.textContent)) + suffix; }
+     });
+    });
+    document.querySelectorAll('.step-circle').forEach(function(circle, i) {
+     ScrollTrigger.create({
+      trigger: circle, start: 'top 80%', once: true,
+      onEnter: function() { setTimeout(function() { circle.classList.add('active'); }, i * 200); }
+     });
+    });
+   }, 2300);
+   if (!isTouchDevice) {
+    document.querySelectorAll('.btn, .btn-pricing, .nav-cta').forEach(function(btn) {
+     btn.addEventListener('mousemove', function(e) {
+      var rect = btn.getBoundingClientRect();
+      gsap.to(btn, { x: (e.clientX - rect.left - rect.width / 2) * 0.2, y: (e.clientY - rect.top - rect.height / 2) * 0.2, duration: 0.3, ease: 'power2.out' });
+     });
+     btn.addEventListener('mouseleave', function() { gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.3)' }); });
+    });
+   }
+  }
+
+  /* SERVICE ACCORDION */
+  document.querySelectorAll('.service-category-header').forEach(function(header) {
+   header.addEventListener('click', function() {
+    var card = header.closest('.service-category-card');
+    var body = card.querySelector('.service-category-body');
+    if (card.classList.contains('open')) { card.classList.remove('open'); body.classList.remove('open'); header.setAttribute('aria-expanded', 'false'); }
+    else { card.classList.add('open'); body.classList.add('open'); header.setAttribute('aria-expanded', 'true'); }
+   });
+  });
+
+  /* ISSUE 3 FIX: Past works button panel selector fixed */
+  document.querySelectorAll('.past-works-btn').forEach(function(btn) {
+   btn.addEventListener('click', function() {
+    var panel = btn.closest('.service-category-body').querySelector('.past-works-panel');
+    if (btn.classList.contains('open')) { btn.classList.remove('open'); panel.classList.remove('open'); }
+    else { btn.classList.add('open'); panel.classList.add('open'); }
+   });
+  });
+
+  /* FAQ ACCORDION */
+  document.querySelectorAll('.faq-question').forEach(function(question) {
+   question.addEventListener('click', function() {
+    var item = question.closest('.faq-item');
+    var wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(fi) { fi.classList.remove('open'); fi.querySelector('.faq-question').setAttribute('aria-expanded', 'false'); });
+    if (!wasOpen) { item.classList.add('open'); question.setAttribute('aria-expanded', 'true'); }
+   });
+  });
+
+  /* CONTACT FORM */
+  var contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+   contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var name = document.getElementById('formName'), email = document.getElementById('formEmail');
+    var service = document.getElementById('formService'), message = document.getElementById('formMessage');
+    var nameErr = document.getElementById('nameError'), emailErr = document.getElementById('emailError');
+    var msgErr = document.getElementById('messageError'), formSuccess = document.getElementById('formSuccess');
+    var valid = true;
+    nameErr.classList.remove('show'); emailErr.classList.remove('show'); msgErr.classList.remove('show'); formSuccess.classList.remove('show');
+    if (name.value.trim().length < 2) { nameErr.classList.add('show'); valid = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { emailErr.classList.add('show'); valid = false; }
+    if (message.value.trim().length < 10) { msgErr.classList.add('show'); valid = false; }
+    if (valid) {
+     var subj = encodeURIComponent('New Inquiry from ' + name.value.trim());
+     var body = encodeURIComponent('Name: ' + name.value.trim() + '\nEmail: ' + email.value.trim() + '\nService: ' + service.value + '\n\nMessage:\n' + message.value.trim());
+     window.open('mailto:suryaInfotech.connect@gmail.com?subject=' + subj + '&body=' + body, '_blank');
+     formSuccess.classList.add('show'); contactForm.reset();
+     setTimeout(function() { formSuccess.classList.remove('show'); }, 5000);
+    }
+   });
+  }
+
+  /* SCROLL TO TOP */
+  if (scrollTopBtn) scrollTopBtn.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* SMOOTH SCROLL */
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+   anchor.addEventListener('click', function(e) {
+    var target = document.querySelector(this.getAttribute('href'));
+    if (target) { e.preventDefault(); window.scrollTo({ top: target.offsetTop - (navbar ? navbar.offsetHeight : 80), behavior: 'smooth' }); }
+   });
+  });
+
+  /* WHATSAPP FLOAT */
+  var waFloat = document.getElementById('whatsappFloat');
+  if (waFloat) {
+   setTimeout(function() {
+    waFloat.classList.add('visible');
+    if (typeof gsap !== 'undefined') gsap.from(waFloat, { scale: 0, duration: 0.6, ease: 'back.out(1.7)' });
+   }, 2500);
+  }
+ })();
+ </script>
+</body>
+</html>
